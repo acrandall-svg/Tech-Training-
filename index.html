@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Support Theory - Teacher Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow: hidden;
+        }
+        
+        .presentation-container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .slide-header {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .slide-header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .slide-counter {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        .slide-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+        }
+        
+        .slide {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            max-width: 900px;
+            width: 100%;
+            max-height: 70vh;
+            overflow-y: auto;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide h2 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .slide h3 {
+            color: #333;
+            font-size: 1.8rem;
+            margin: 25px 0 15px 0;
+            border-left: 5px solid #667eea;
+            padding-left: 20px;
+        }
+        
+        .slide p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .slide ul {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin: 20px 0;
+            padding-left: 30px;
+        }
+        
+        .slide li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        .trace-demo {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .trace-letter {
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .trace-letter:hover {
+            transform: scale(1.05);
+            background: #5a6fd8;
+        }
+        
+        .trace-letter.revealed {
+            background: #28a745;
+        }
+        
+        .trace-big {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .trace-word {
+            font-size: 1rem;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .trace-letter.revealed .trace-word {
+            opacity: 1;
+        }
+        
+        .example-card {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            position: relative;
+        }
+        
+        .example-card.good {
+            border-color: #28a745;
+            background: #f8fff9;
+        }
+        
+        .example-card.bad {
+            border-color: #dc3545;
+            background: #fff5f5;
+        }
+        
+        .example-header {
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .example-card.good .example-header {
+            color: #28a745;
+        }
+        
+        .example-card.bad .example-header {
+            color: #dc3545;
+        }
+        
+        .icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .thinking-bubble {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            font-size: 1.1rem;
+            position: relative;
+        }
+        
+        .thinking-bubble:before {
+            content: '💭';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            font-size: 2rem;
+        }
+        
+        .scenario-box {
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            font-style: italic;
+        }
+        
+        .scenario-box h4 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-style: normal;
+            font-weight: bold;
+        }
+        
+        .interactive-demo {
+            background: #e7f3ff;
+            border: 2px dashed #007bff;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .demo-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-button:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        .navigation {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border-top: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .nav-button {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 12px 25px;
+            margin: 0 10px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+        
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        
+        .progress {
+            height: 100%;
+            background: white;
+            transition: width 0.5s ease;
+        }
+        
+        .teacher-notes {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            max-width: 300px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .teacher-notes.show {
+            opacity: 1;
+        }
+        
+        .presenter-mode {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            z-index: 1000;
+        }
+        
+        .slide-notes {
+            background: #f8f9fa;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .slide-notes h4 {
+            color: #17a2b8;
+            margin-bottom: 10px;
+        }
+        
+        .key-takeaway {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .slide {
+                padding: 20px;
+                margin: 20px;
+            }
+            
+            .slide h2 {
+                font-size: 2rem;
+            }
+            
+            .trace-demo {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .teacher-notes {
+                position: relative;
+                top: auto;
+                right: auto;
+                max-width: 100%;
+                margin: 20px 0;
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-header">
+            <h1>Tech Support Theory Fundamentals</h1>
+            <div class="slide-counter">Slide <span id="current-slide">1</span> of <span id="total-slides">8</span></div>
+            <div class="progress-bar">
+                <div class="progress" id="progress-bar"></div>
+            </div>
+        </div>
+        
+        <div class="slide-content">
+            <!-- Slide 1: Introduction -->
+            <div class="slide active">
+                <h2>🎯 Welcome to Tech Support Mastery</h2>
+                
+                <div class="thinking-bubble">
+                    What makes a great tech support person different from someone who just "fixes computers"?
+                </div>
+                
+                <p>Today we're going to learn the <strong>systematic approach</strong> that separates professional troubleshooters from casual fixers.</p>
+                
+                <h3>By the end of this lesson, you'll understand:</h3>
+                <ul>
+                    <li><strong>The TRACE Method</strong> - A systematic approach to any tech problem</li>
+                    <li><strong>Problem Classification</strong> - When to escalate vs. handle yourself</li>
+                    <li><strong>Professional Communication</strong> - Managing stressed users effectively</li>
+                    <li><strong>Problem-Solving Mindset</strong> - Building long-term solutions, not quick fixes</li>
+                </ul>
+                
+                <div class="key-takeaway">
+                    🚀 You're not just learning to fix computers - you're learning to think like a professional!
+                </div>
+                
+                <div class="slide-notes">
+                    <h4>Teacher Note:</h4>
+                    <p>Start by asking students about their experiences with tech support - both good and bad. This builds engagement and shows why systematic approaches matter.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 2: TRACE Method Introduction -->
+            <div class="slide">
+                <h2>🔍 The TRACE Method</h2>
+                
+                <p>Professional troubleshooters don't just randomly try solutions. They follow a <strong>systematic process</strong> that ensures consistent, effective results.</p>
+                
+                <div class="trace-demo">
+                    <div class="trace-letter" onclick="revealTrace('t')">
+                        <div class="trace-big">T</div>
+                        <div class="trace-word">TROUBLESHOOT</div>
+                    </div>
+                    <div class="trace-letter" onclick="revealTrace('r')">
+                        <div class="trace-big">R</div>
+                        <div class="trace-word">RESEARCH</div>
+                    </div>
+                    <div class="trace-letter" onclick="revealTrace('a')">
+                        <div class="trace-big">A</div>
+                        <div class="trace-word">ANALYZE</div>
+                    </div>
+                    <div class="trace-letter" onclick="revealTrace('c')">
+                        <div class="trace-big">C</div>
+                        <div class="trace-word">COMMUNICATE</div>
+                    </div>
+                    <div class="trace-letter" onclick="revealTrace('e')">
+                        <div class="trace-big">E</div>
+                        <div class="trace-word">ESCALATE</div>
+                    </div>
+                </div>
+                
+                <div class="interactive-demo">
+                    <p><strong>Click each letter above to reveal the TRACE method!</strong></p>
+                    <p>This isn't just an acronym - it's your professional toolkit for every tech support situation.</p>
+                </div>
+                
+                <div class="slide-notes">
+                    <h4>Teacher Note:</h4>
+                    <p>Have students click each letter and discuss what each step might involve. Ask them to guess before revealing!</p>
+                </div>
+            </div>
+            
+            <!-- Slide 3: TRACE in Action -->
+            <div class="slide">
+                <h2>🎬 TRACE Method in Action</h2>
+                
+                <div class="scenario-box">
+                    <h4>Real Scenario:</h4>
+                    Mrs. Johnson rushes up to you: "My presentation won't show on the screen! My students are waiting and I'm really stressed about this!"
+                </div>
+                
+                <div class="example-card bad">
+                    <div class="example-header">
+                        <span class="icon">❌</span>
+                        Random Approach (What NOT to do)
+                    </div>
+                    <p>"Oh, let me just try unplugging this... maybe restart the computer... hmm, let me try this button... I think it might be the cable..."</p>
+                    <p><strong>Result:</strong> Takes 15 minutes, creates more stress, no learning occurs</p>
+                </div>
+                
+                <div class="example-card good">
+                    <div class="example-header">
+                        <span class="icon">✅</span>
+                        TRACE Approach (Professional Method)
+                    </div>
+                    <p><strong>T:</strong> "Let me see exactly what happens when you try to project"</p>
+                    <p><strong>R:</strong> "When did this setup last work for you?"</p>
+                    <p><strong>A:</strong> "This seems like a connection issue, not a software problem"</p>
+                    <p><strong>C:</strong> "I'll have this fixed in about 2 minutes - just checking the cable connection"</p>
+                    <p><strong>E:</strong> (If needed) "Let me get our IT specialist for this hardware issue"</p>
+                    <p><strong>Result:</strong> Problem solved quickly, teacher learns, less stress for everyone</p>
+                </div>
+                
+                <div class="slide-notes">
+                    <h4>Teacher Note:</h4>
+                    <p>Role-play this scenario with a student. Show how the random approach creates chaos while TRACE creates confidence.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 4: Problem Classification -->
+            <div class="slide">
+                <h2>📊 Smart Problem Classification</h2>
+                
+                <p>Not all problems are created equal. Professional tech support means knowing <strong>when to dive in</strong> and <strong>when to escalate</strong>.</p>
+                
+                <h3>The Decision Framework:</h3>
+                
+                <div class="comparison-grid">
+                    <div class="example-card good">
+                        <div class="example-header">
+                            <span class="icon">🔧</span>
+                            Handle Yourself
+                        </div>
+                        <ul>
+                            <li><strong>Single user</strong> having trouble</li>
+                            <li><strong>Common problems</strong> you've seen before</li>
+                            <li><strong>User education</strong> opportunities</li>
+                            <li><strong>Basic troubleshooting</strong> within your skill level</li>
+                        </ul>
+                        <p><em>Example: One teacher can't remember their password</em></p>
+                    </div>
+                    
+                    <div class="example-card bad">
+                        <div class="example-header">
+                            <span class="icon">🚨</span>
+                            Escalate Immediately
+                        </div>
+                        <ul>
+                            <li><strong>Multiple users</strong> with same problem</li>
+                            <li><strong>Security concerns</strong> of any kind</li>
+                            <li><strong>Network/server</strong> issues</li>
+                            <li><strong>Hardware requiring</strong> special tools/access</li>
+                        </ul>
+                        <p><em>Example: Entire lab can't connect to internet</em></p>
+                    </div>
+                </div>
+                
+                <div class="thinking-bubble">
+                    The key question: "Am I the right person to solve this, or do I need to get expert help?"
+                </div>
+                
+                <div class="slide-notes">
+                    <h4>Teacher Note:</h4>
+                    <p>Give students scenarios and have them quickly decide: "Handle" or "Escalate". Make it interactive!</p>
+                </div>
+            </div>
+            
+            <!-- Slide 5: Communication Excellence -->
+            <div class="slide">
+                <h2>💬 Communication is Your Superpower</h2>
+                
+                <p>Technical skills get the job done. <strong>Communication skills</strong> make you invaluable.</p>
+                
+                <div class="scenario-box">
+                    <h4>Challenge Scenario:</h4>
+                    Angry teacher: "This is the third time this week! I've lost two hours of work and have reports due tomorrow. This is completely unacceptable!"
+                </div>
+                
+                <h3>The Professional Response Formula:</h3>
+                
+                <div class="example-card good">
+                    <div class="example-header">
+                        <span class="icon">🎯</span>
+                        Step-by-Step Communication
+                    </div>
+                    <p><strong>1. Acknowledge emotions:</strong> "I can absolutely understand how frustrating this must be..."</p>
+                    <p><strong>2. Show empathy for impact:</strong> "...especially with your reports due tomorrow."</p>
+                    <p><strong>3. Take ownership:</strong> "Let me help you recover any possible work and..."</p>
+                    <p><strong>4. Offer solutions:</strong> "...make sure this doesn't happen again."</p>
+                    <p><strong>5. Set expectations:</strong> "I'll check auto-recovery first, then we'll look at prevention. This should take about 5 minutes."</p>
+                </div>
+                
+                <div class="key-takeaway">
+                    Remember: You're not just fixing technology - you're helping people who depend on technology to do their jobs!
+                </div>
+                
+                <div class="slide-notes">
+                    <h4>Teacher Note:</h4>
+                    <p>Practice this! Have students role-play with different emotional scenarios. This is where they learn professionalism.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 6: Problem-Solving vs Problem-Fixing -->
+            <div class="slide">
+                <h2>🧠 Think Like a Problem-Solver</h2>
+                
+                <p>There's a huge difference between <strong>fixing problems</strong> and <strong>solving problems</strong>.</p>
+                
+                <div class="comparison-grid">
+                    <div class="example-card bad">
+                        <div class="example-header">
+                            <span class="icon">🔨</span>
+                            Problem-Fixing Mindset
+                        </div>
+                        <ul>
+                            <li>Quick fix and move on</li>
+                            <li>User learns nothing</li>
+                            <li>Same problem returns</li>
+                            <li>Creates dependency</li>
+                        </ul>
+                        <p><em>"Your computer is fixed. Try again now."</em></p>
+                    </div>
+                    
+                    <div class="example-card good">
+                        <div class="example-header">
+                            <span class="icon">🎓</span>
+                            Problem-Solving Mindset
+                        </div>
+                        <ul>
+                            <li>Find root cause</li>
+                            <li>Teach prevention</li>
+                            <li>Build user confidence</li>
+                            <li>Creates independence</li>
+                        </ul>
+                        <p><em>"Here's what caused this and how to prevent it..."</em></p>
+                    </div>
+                </div>
+                
+                <div class="thinking-bubble">
+                    Ask yourself: "Will this person be able to handle a similar situation next time, or will they just call me again?"
+                </div>
+                
+                <div class="interactive-demo">
+                    <button class="demo-button" onclick="showExample('fixing')">Show Problem-Fixing Example</button>
+                    <button class="demo-button" onclick="showExample('solving')">Show Problem-Solving Example</button>
+                    <div id="example-display" style="margin-top: 20px; font-style: italic;"></div>
+                </div>
+                
+                <div class="slide-notes">
+                    <h4>Teacher Note:</h4>
+                    <p>Use the interactive buttons to show concrete examples. Emphasize that problem-solving takes slightly longer initially but saves time in the long run.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 7: Putting It All Together -->
+            <div class="slide">
+                <h2>🎯 Your Professional Toolkit</h2>
+                
+                <p>You now have the foundation of professional tech support. Let's see how it all connects:</p>
+                
+                <div class="example-card">
+                    <div class="example-header">
+                        <span class="icon">⚡</span>
+                        The Complete Professional Approach
+                    </div>
+                    <p><strong>Every situation starts with TRACE:</strong></p>
+                    <ul>
+                        <li><strong>T</strong> - Systematically replicate and isolate the problem</li>
+                        <li><strong>R</strong> - Research background and gather context</li>
+                        <li><strong>A</strong> - Analyze patterns to determine scope and cause</li>
+                        <li><strong>C</strong> - Communicate with empathy and clear explanations</li>
+                        <li><strong>E</strong> - Escalate appropriately when needed</li>
+                    </ul>
+                </div>
+                
+                <h3>Your Decision Process:</h3>
+                <div style="background: #e7f3ff; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                    <p><strong>1.</strong> Is this a single user or multiple users? → Determines urgency</p>
+                    <p><strong>2.</strong> Do I have the skills/access to solve this? → Handle vs. escalate</p>
+                    <strong>3.</strong> How can I solve this AND educate the user? → Problem-solving mindset</p>
+                    <p><strong>4.</strong> How do I communicate to reduce stress and build confidence? → Professional communication</p>
+                </div>
+                
+                <div class="key-takeaway">
+                    🎓 You're ready to think and act like a professional tech support specialist!
+                </div>
+                
+                <div class="slide-notes">
+                    <h4>Teacher Note:</h4>
+                    <p>This is the synthesis slide. Have students explain back to you how they'd approach a new scenario using all these concepts.</p>
+                </div>
+            </div>
+            
+            <!-- Slide 8: Next Steps -->
+            <div class="slide">
+                <h2>🚀 Ready for Hands-On Practice</h2>
+                
+                <p>You've learned the theory - now it's time to practice with real scenarios!</p>
+                
+                <h3>Your next challenge:</h3>
+                <div class="interactive-demo">
+                    <h4>Interactive Learning Modules</h4>
+                    <p>You'll work through 5 days of hands-on scenarios that put everything you've learned into practice:</p>
+                    
+                    <ul style="text-align: left; max-width: 600px; margin: 20px auto;">
+                        <li><strong>Day 1:</strong> Master the TRACE method with real scenarios</li>
+                        <li><strong>Day 2:</strong> Practice problem classification and escalation decisions</li>
+                        <li><strong>Day 3:</strong> Develop your problem-solving mindset</li>
+                        <li><strong>Day 4:</strong> Perfect your communication skills</li>
+                        <li><strong>Day 5:</strong> Integrate everything in complex challenges</li>
+                    </ul>
+                    
+                    <button class="demo-button" onclick="openHub()">Launch Interactive Hub →</button>
+                </div>
+                
+                <div class="thinking-bubble">
+                    Remember: Every expert was once a beginner. The difference is systematic practice and continuous learning!
+                </div>
+                
+                <div class="key-takeaway">
+                    💪 You have the tools. Now go build the skills!
+                </div>
+                
+                <div class="slide-notes">
+                    <h4>Teacher Note:</h4>
+                    <p>Send students to the interactive hub to practice. Consider assigning completion of all 5 days as homework or classwork over the next week.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="nav-button" id="prev-btn" onclick="previousSlide()" disabled>← Previous</button>
+            <button class="nav-button" onclick="toggleTeacherNotes()">Teacher Notes</button>
+            <button class="nav-button" onclick="toggleFullscreen()">Fullscreen</button>
+            <button class="nav-button" id="next-btn" onclick="nextSlide()">Next →</button>
+        </div>
+        
+        <div class="teacher-notes" id="teacher-notes">
+            <h4>Quick Teaching Tips:</h4>
+            <ul>
+                <li>Make it interactive - ask questions constantly</li>
+                <li>Use real examples from your school</li>
+                <li>Have students practice role-playing</li>
+                <li>Emphasize that this applies beyond tech support</li>
+            </ul>
+        </div>
+        
+        <div class="presenter-mode">
+            Press 'F' for fullscreen | Press 'N' for notes | Arrow keys to navigate
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = document.querySelectorAll('.slide').length;
+        
+        // Initialize
+        document.getElementById('total-slides').textContent = totalSlides;
+        updateProgress();
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                document.querySelectorAll('.slide')[currentSlide].classList.remove('active');
+                currentSlide++;
+                document.querySelectorAll('.slide')[currentSlide].classList.add('active');
+                updateProgress();
+                updateNavigation();
+            }
+        }
+        
+        function previousSlide() {
+            if (currentSlide > 0) {
+                document.querySelectorAll('.slide')[currentSlide].classList.remove('active');
+                currentSlide--;
+                document.querySelectorAll('.slide')[currentSlide].classList.add('active');
+                updateProgress();
+                updateNavigation();
+            }
+        }
+        
+        function updateProgress() {
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+        }
+        
+        function updateNavigation() {
+            document.getElementById('prev-btn').disabled = currentSlide === 0;
+            document.getElementById('next-btn').disabled = currentSlide === totalSlides - 1;
+        }
+        
+        // TRACE reveal functionality
+        function revealTrace(letter) {
+            const element = document.querySelector(`.trace-letter:nth-child(${
+                letter === 't' ? 1 : letter === 'r' ? 2 : letter === 'a' ? 3 : letter === 'c' ? 4 : 5
+            })`);
+            element.classList.add('revealed');
+        }
+        
+        // Teacher notes toggle
+        function toggleTeacherNotes() {
+            const notes = document.getElementById('teacher-notes');
+            notes.classList.toggle('show');
+        }
+        
+        // Fullscreen toggle
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+        
+        // Problem-solving examples
+        function showExample(type) {
+            const display = document.getElementById('example-display');
+            
+            if (type === 'fixing') {
+                display.innerHTML = `
+                    <div style="background: #f8d7da; padding: 15px; border-radius: 8px;">
+                        <strong>Problem-Fixing Example:</strong><br>
+                        Student: "My document won't save!"<br>
+                        You: *quickly tries different save options* "Try again now." *moves to next person*<br>
+                        <em>Result: Student returns tomorrow with same problem because they never learned WHY it happened.</em>
+                    </div>
+                `;
+            } else {
+                display.innerHTML = `
+                    <div style="background: #d4edda; padding: 15px; border-radius: 8px;">
+                        <strong>Problem-Solving Example:</strong><br>
+                        Student: "My document won't save!"<br>
+                        You: "Let me see exactly what happens when you try to save. When did this start? Let me show you what's causing this and how to prevent it."<br>
+                        <em>Result: Student learns to recognize and prevent the issue, becoming more independent.</em>
+                    </div>
+                `;
+            }
+        }
+        
+        // Open interactive hub
+        function openHub() {
+            // In a real implementation, this would link to your actual hub
+            alert('This would open your interactive learning hub where students practice these concepts hands-on!');
+            // window.open('https://acrandall-svg.github.io/Tech-theory-/', '_blank');
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            switch(e.key) {
+                case 'ArrowRight':
+                case ' ':
+                    e.preventDefault();
+                    nextSlide();
+                    break;
+                case 'ArrowLeft':
+                    e.preventDefault();
+                    previousSlide();
+                    break;
+                case 'f':
+                case 'F':
+                    e.preventDefault();
+                    toggleFullscreen();
+                    break;
+                case 'n':
+                case 'N':
+                    e.preventDefault();
+                    toggleTeacherNotes();
+                    break;
+                case 'Home':
+                    e.preventDefault();
+                    goToSlide(0);
+                    break;
+                case 'End':
+                    e.preventDefault();
+                    goToSlide(totalSlides - 1);
+                    break;
+            }
+        });
+        
+        function goToSlide(slideIndex) {
+            if (slideIndex >= 0 && slideIndex < totalSlides) {
+                document.querySelectorAll('.slide')[currentSlide].classList.remove('active');
+                currentSlide = slideIndex;
+                document.querySelectorAll('.slide')[currentSlide].classList.add('active');
+                updateProgress();
+                updateNavigation();
+            }
+        }
+        
+        // Auto-reveal TRACE letters for demonstration
+        function autoRevealTrace() {
+            const letters = ['t', 'r', 'a', 'c', 'e'];
+            letters.forEach((letter, index) => {
+                setTimeout(() => {
+                    revealTrace(letter);
+                }, index * 500);
+            });
+        }
+        
+        // Slide-specific interactions
+        function initializeSlideInteractions() {
+            // Auto-reveal TRACE on slide 2 after a delay
+            setTimeout(() => {
+                if (currentSlide === 1) { // TRACE slide
+                    autoRevealTrace();
+                }
+            }, 2000);
+        }
+        
+        // Call when slide changes
+        function onSlideChange() {
+            // Reset any slide-specific states
+            const exampleDisplay = document.getElementById('example-display');
+            if (exampleDisplay) {
+                exampleDisplay.innerHTML = '';
+            }
+            
+            // Initialize slide-specific interactions
+            initializeSlideInteractions();
+        }
+        
+        // Enhanced navigation with slide change callback
+        const originalNextSlide = nextSlide;
+        const originalPrevSlide = previousSlide;
+        
+        nextSlide = function() {
+            originalNextSlide();
+            onSlideChange();
+        };
+        
+        previousSlide = function() {
+            originalPrevSlide();
+            onSlideChange();
+        };
+        
+        // Presentation timer
+        let presentationStartTime = Date.now();
+        
+        function updateTimer() {
+            const elapsed = Math.floor((Date.now() - presentationStartTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            
+            // Update presenter mode with timer (if you want to show it)
+            // document.querySelector('.presenter-mode').innerHTML += ` | Time: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        // Start timer
+        setInterval(updateTimer, 1000);
+        
+        // Touch/swipe support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        document.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        
+        document.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    // Swipe left - next slide
+                    nextSlide();
+                } else {
+                    // Swipe right - previous slide
+                    previousSlide();
+                }
+            }
+        }
+        
+        // Accessibility improvements
+        function announceSlideChange() {
+            const slideTitle = document.querySelectorAll('.slide')[currentSlide].querySelector('h2').textContent;
+            
+            // Create announcement for screen readers
+            const announcement = document.createElement('div');
+            announcement.setAttribute('aria-live', 'polite');
+            announcement.setAttribute('aria-atomic', 'true');
+            announcement.style.position = 'absolute';
+            announcement.style.left = '-10000px';
+            announcement.textContent = `Slide ${currentSlide + 1}: ${slideTitle}`;
+            document.body.appendChild(announcement);
+            
+            setTimeout(() => {
+                document.body.removeChild(announcement);
+            }, 1000);
+        }
+        
+        // Add slide change announcement
+        const originalUpdateProgress = updateProgress;
+        updateProgress = function() {
+            originalUpdateProgress();
+            announceSlideChange();
+        };
+        
+        // Print-friendly version
+        function generatePrintVersion() {
+            const printWindow = window.open('', '_blank');
+            const slides = document.querySelectorAll('.slide');
+            
+            let printContent = `
+                <html>
+                <head>
+                    <title>Tech Support Theory - Teacher Notes</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 20px; }
+                        .slide-print { page-break-after: always; margin-bottom: 40px; }
+                        .slide-print h2 { color: #667eea; border-bottom: 2px solid #667eea; padding-bottom: 10px; }
+                        .teacher-note { background: #f8f9fa; border-left: 4px solid #17a2b8; padding: 15px; margin: 20px 0; }
+                        .key-point { background: #e7f3ff; padding: 15px; border-radius: 8px; margin: 15px 0; }
+                    </style>
+                </head>
+                <body>
+                    <h1>Tech Support Theory - Teacher Presentation Notes</h1>
+            `;
+            
+            slides.forEach((slide, index) => {
+                const slideContent = slide.innerHTML;
+                printContent += `
+                    <div class="slide-print">
+                        <h3>Slide ${index + 1}</h3>
+                        ${slideContent}
+                    </div>
+                `;
+            });
+            
+            printContent += '</body></html>';
+            
+            printWindow.document.write(printContent);
+            printWindow.document.close();
+            printWindow.print();
+        }
+        
+        // Add print functionality to teacher notes
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                generatePrintVersion();
+            }
+        });
+        
+        // Initialize presentation
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Teacher presentation loaded successfully!');
+            updateNavigation();
+            
+            // Show welcome message
+            setTimeout(() => {
+                if (currentSlide === 0) {
+                    console.log('Welcome! Use arrow keys or navigation buttons to control the presentation.');
+                }
+            }, 1000);
+        });
+        
+        // Presentation utilities
+        const presentationUtils = {
+            goToSlide: goToSlide,
+            revealAllTrace: autoRevealTrace,
+            resetPresentation: () => goToSlide(0),
+            getSlideNotes: () => {
+                const currentSlideElement = document.querySelectorAll('.slide')[currentSlide];
+                const notes = currentSlideElement.querySelector('.slide-notes');
+                return notes ? notes.textContent : 'No notes for this slide';
+            }
+        };
+        
+        // Make utils available globally for console access
+        window.presentationUtils = presentationUtils;
+    </script>
+</body>
+</html>
